@@ -1,0 +1,28 @@
+servies: 
+  api:
+    build: 
+      context: .
+      dockerfile : Dockerfile.api 
+    contanier_name : bank_churn_api
+    ports :
+      - "127.0.0.1:8000:8000"
+    enviroment : 
+      - DATA_PATH=data/demo_churn.csv
+      - MODEL_PATH=artifacts/churn_model.joblib
+      - METRICS_PATH=artifacts/metrics.json
+      - LOG_LEVEL=INFO
+  restart : unless-stopped 
+
+
+  ui:
+    build: 
+      context: .
+      dockerfile : Dockerfile.streamlit 
+    contanier_name : bank_churn_streamlit
+    ports :
+      - "127.0.0.1:8501:8501"
+    enviroment : 
+      - API_URL+http://api:8000
+    restart : unless-stopped
+    
+    

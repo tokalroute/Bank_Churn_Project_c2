@@ -1,0 +1,18 @@
+FROM registry.redhat.io/ubi9/python-311-minimal:latest
+# user 1000 is the root user 
+RUN useradd -m -u 1001  appuser
+WORKDIR /app 
+COPY requirements.txt . 
+RUN pip install --no-cache-dir requirements.txt
+
+COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser ui ./ui/
+
+USER 1001
+
+EXPOSE 8000 
+
+CMD [ "streamlit" , "run" ,"ui/streamlit_app.py","--server.port" ,"8501" , "--server.address" , "0.0.0.0"]
+
+
+

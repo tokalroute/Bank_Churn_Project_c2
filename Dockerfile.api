@@ -1,0 +1,19 @@
+FROM registry.redhat.io/ubi9/python-311-minimal:latest
+# user 1000 is the root user 
+RUN useradd -m -u 1001  appuser
+WORKDIR /app 
+COPY requirements.txt . 
+RUN pip install --no-cache-dir requirements.txt
+
+COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser artifacts ./artifacts/
+
+USER 1001
+
+EXPOSE 8000 
+
+CMD [ "uvicorn" , "app.main:app" ,"--host","0.0.0.0" ,"--port" , "8000"]
+
+
+
+
